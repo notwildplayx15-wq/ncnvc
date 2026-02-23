@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quantaun Website</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* MATRIX CANVAS */
+#matrix{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-2;
+}
+
+/* FIRE CURSOR CANVAS */
+#fire{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* SHAKE EFFECT */
+.shake{
+  animation:shake 0.4s;
+}
+
+@keyframes shake{
+  0%{transform:translate(0);}
+  25%{transform:translate(5px,-5px);}
+  50%{transform:translate(-5px,5px);}
+  75%{transform:translate(5px,5px);}
+  100%{transform:translate(0);}
+}
+
+/* RAINBOW TEXT */
+.rainbow{
+  background:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet,red);
+  background-size:400%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:rainbow 8s linear infinite;
+}
+
+@keyframes rainbow{
+  0%{background-position:0%;}
+  100%{background-position:400%;}
+}
+
+/* FLOAT */
+.move{
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+/* GLITCH */
+.glitch{
+  font-size:48px;
+  font-weight:bold;
+  position:relative;
+  display:inline-block;
+}
+
+.glitch::before,
+.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0;
+  width:100%;
+}
+
+.glitch::before{
+  color:red;
+  animation:glitch 0.3s infinite;
+}
+
+.glitch::after{
+  color:cyan;
+  animation:glitch 0.3s infinite reverse;
+}
+
+@keyframes glitch{
+  0%{transform:translate(0);}
+  20%{transform:translate(-2px,2px);}
+  40%{transform:translate(-2px,-2px);}
+  60%{transform:translate(2px,2px);}
+  80%{transform:translate(2px,-2px);}
+  100%{transform:translate(0);}
+}
+
+/* BUTTONS */
+.buttons{
+  margin-top:40px;
+}
+
+.buttons a{
+  display:inline-block;
+  margin:15px;
+  padding:15px 30px;
+  font-size:18px;
+  text-decoration:none;
+  border-radius:10px;
+  border:2px solid transparent;
+  background:linear-gradient(black,black) padding-box,
+             linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet) border-box;
+  color:white;
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(255,255,255,0.3);
+}
+
+.buttons a:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+/* SECTIONS */
+.staff,.showcase{
+  margin-top:60px;
+  max-width:800px;
+  margin-left:auto;
+  margin-right:auto;
+  background:#111;
+  padding:25px;
+  border-radius:12px;
+  border:1px solid white;
+}
+
+.fade-in{
+  opacity:0;
+  animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+.showcase img{
+  width:100%;
+  border-radius:10px;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<canvas id="fire"></canvas>
+
+<h1 class="glitch rainbow move fade-in" data-text="The Official Quantaun Website">
+The Official Quantaun Website
+</h1>
+
+<div class="buttons move fade-in">
+  <a href="https://discord.gg/dgtYmaPptx" target="_blank">Quantaun Discord</a>
+  <a href="https://www.roblox.com/communities/788827711/Modded-Studios-NEW#!/about" target="_blank">Quantaun Roblox Group</a>
+  <a href="https://www.roblox.com/games/95462444288340/PLZ-DONATE-INFINITE" target="_blank">Quantaun Donate Game</a>
+</div>
+
+<!-- FIXED MIDDLE SECTION -->
+<div class="staff move fade-in">
+  <h2 class="rainbow">👑 Staff Team</h2>
+
+  <p><span class="rainbow"><strong>Main Founder:</strong></span> w8vr</p>
+  <p><span class="rainbow"><strong>Second Founder:</strong></span> iv5iq</p>
+  <p><span class="rainbow"><strong>Co-Founder:</strong></span> mysterydevleoper</p>
+
+  <p class="rainbow"><strong>Staff:</strong></p>
+  <p>
+    Notwildplayz – Staff<br>
+    Luca – Staff<br>
+    quantum134566 – Staff<br>
+    kaygozg – Staff<br>
+    jay648296 – Staff
+  </p>
+
+  <p>
+    Some staff could get demoted, so check Discord for updates.
+  </p>
+</div>
+
+<div class="showcase fade-in">
+  <h2 class="rainbow">🎮 Game Showcase</h2>
+  <p>
+    Welcome to Quantaun — a fake robux game that you can get donated 
+    <strong>MILLIONS</strong> and <strong>DONATE MILLIONS</strong>.
+  </p>
+  <p>
+    We provide active staff, owners, updates, admin features, events,
+    ways to make robux, and a very active Discord ticket system.
+  </p>
+  <img src="https://via.placeholder.com/800x400.png?text=Your+Game+Screenshot">
+</div>
+
+<script>
+/* SCREEN SHAKE + SOUND */
+document.addEventListener("click", () => {
+  document.body.classList.add("shake");
+  setTimeout(() => document.body.classList.remove("shake"), 400);
+
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  osc.type = "square";
+  osc.frequency.value = 120;
+  osc.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.05);
+});
+
+/* MATRIX RAIN */
+const matrix = document.getElementById("matrix");
+const mtx = matrix.getContext("2d");
+
+matrix.width = window.innerWidth;
+matrix.height = window.innerHeight;
+
+const letters = "01";
+const fontSize = 14;
+const columns = matrix.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix(){
+  mtx.fillStyle = "rgba(0,0,0,0.05)";
+  mtx.fillRect(0,0,matrix.width,matrix.height);
+
+  mtx.fillStyle = "#0F0";
+  mtx.font = fontSize + "px monospace";
+
+  drops.forEach((y, i) => {
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    const x = i * fontSize;
+    mtx.fillText(text, x, y * fontSize);
+
+    if(y * fontSize > matrix.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  });
+}
+setInterval(drawMatrix, 33);
+
+/* FIRE CURSOR TRAIL */
+const fire = document.getElementById("fire");
+const ftx = fire.getContext("2d");
+
+fire.width = window.innerWidth;
+fire.height = window.innerHeight;
+
+let sparks = [];
+
+document.addEventListener("mousemove", e => {
+  sparks.push({x:e.clientX, y:e.clientY, life:30});
+});
+
+function drawFire(){
+  ftx.clearRect(0,0,fire.width,fire.height);
+
+  sparks.forEach((s, i) => {
+    ftx.fillStyle = "orange";
+    ftx.beginPath();
+    ftx.arc(s.x, s.y, 3, 0, Math.PI*2);
+    ftx.fill();
+
+    s.y -= 0.5;
+    s.life--;
+
+    if(s.life <= 0) sparks.splice(i,1);
+  });
+
+  requestAnimationFrame(drawFire);
+}
+drawFire();
+
+window.addEventListener("resize", () => {
+  matrix.width = fire.width = window.innerWidth;
+  matrix.height = fire.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
